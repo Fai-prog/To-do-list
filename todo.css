@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ===================== CSS VARIABLES ===================== */
+:root {
+  --bg: #0d0d0f;
+  --surface: #16161a;
+  --surface2: #1e1e24;
+  --border: rgba(255, 255, 255, 0.07);
+  --accent: #f5c842;
+  --accent2: #ff6b6b;
+  --text: #e8e8f0;
+  --text-muted: #7a7a90;
+  --shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+/* ===================== RESET & BASE ===================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% -10%, rgba(245, 200, 66, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 110%, rgba(255, 107, 107, 0.06) 0%, transparent 60%);
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px 80px;
+}
+
+/* ===================== HEADINGS ===================== */
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 6px;
+
+  /* Gold shimmer on "TO-DO-List" */
+  background: linear-gradient(120deg, #e8e8f0 30%, #f5c842 60%, #e8e8f0 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+h2 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+/* ===================== INPUT ROW ===================== */
+/* Wrapper to keep input + button side by side */
+body > p {
+  width: 100%;
+  max-width: 540px;
+}
+
+#taskInput {
+  width: calc(100% - 115px);
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-right: none;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  display: inline-block;
+  vertical-align: top;
+}
+
+#taskInput::placeholder {
+  color: var(--text-muted);
+}
+
+#taskInput:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245, 200, 66, 0.12);
+}
+
+/* Add Task Button */
+body > button {
+  width: 110px;
+  padding: 16px 10px;
+  background: var(--accent);
+  color: #0d0d0f;
+  border: none;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  display: inline-block;
+  vertical-align: top;
+}
+
+body > button:hover {
+  background: #ffd85c;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(245, 200, 66, 0.35);
+}
+
+body > button:active {
+  transform: translateY(0);
+}
+
+/* ===================== TASK LIST ===================== */
+#taskList {
+  list-style: none;
+  width: 100%;
+  max-width: 540px;
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Each Task Item */
+#taskList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  position: relative;
+  overflow: hidden;
+  animation: slideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Accent left bar */
+#taskList li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 0 3px 3px 0;
+  transition: height 0.25s;
+}
+
+#taskList li:hover {
+  border-color: rgba(245, 200, 66, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+#taskList li:hover::before {
+  height: 80%;
+}
+
+/* Task Text Span */
+#taskList li span {
+  flex: 1;
+  font-size: 0.97rem;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* ===================== LI BUTTONS (Edit & Delete) ===================== */
+#taskList li button {
+  flex-shrink: 0;
+  padding: 7px 16px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Edit Button */
+#taskList li button:first-of-type {
+  background: rgba(245, 200, 66, 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(245, 200, 66, 0.25);
+}
+
+#taskList li button:first-of-type:hover {
+  background: var(--accent);
+  color: #0d0d0f;
+  box-shadow: 0 4px 14px rgba(245, 200, 66, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Delete Button */
+#taskList li button:last-of-type {
+  background: rgba(255, 107, 107, 0.1);
+  color: var(--accent2);
+  border: 1px solid rgba(255, 107, 107, 0.2);
+}
+
+#taskList li button:last-of-type:hover {
+  background: var(--accent2);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(255, 107, 107, 0.35);
+  transform: translateY(-1px);
+}
+
+/* ===================== EMPTY STATE HINT ===================== */
+#taskList:empty::after {
+  content: "✦  No  task  — Please Enter Your Task!";
+  display: block;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  padding: 30px 0;
+  letter-spacing: 0.02em;
+}
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 200, 66, 0.3);
+  border-radius: 99px;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 480px) {
+  #taskInput {
+    width: calc(100% - 90px);
+  }
+  body > button {
+    width: 86px;
+    font-size: 0.82rem;
+  }
+  #taskList li {
+    flex-wrap: wrap;
+  }
+}
